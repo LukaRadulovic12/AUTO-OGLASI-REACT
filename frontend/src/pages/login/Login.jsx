@@ -1,9 +1,14 @@
 import { useState } from "react";
 import "./Login.css";
-import LoginImage from "../../assets/images/2023-porsche-911-gt3-rs-1080.jpg"
+import LoginImage from "../../assets/images/2023-porsche-911-gt3-rs-1080.jpg";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../contexts/authContext";
+
 
 function Login() {
-  const [error, setError] = useState(null)
+  const {login} = useAuth()
+  const [error, setError] = useState(null);
+  const navigate = useNavigate();
   async function handleSubmit(event) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -21,8 +26,10 @@ function Login() {
     const data = await result.json();
     console.log(data);
     if (result.status === 401) {
-      setError(data.error)
+      setError(data.error);
     }
+    login(data)
+    navigate("/homepage");
   }
   return (
     <>

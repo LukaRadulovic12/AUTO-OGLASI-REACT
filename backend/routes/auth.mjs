@@ -11,7 +11,7 @@ router.post("/register", async (req, res) => {
     }
     res.cookie("sessionToken", result.token, {
       maxAge: 3600000,
-      httpOnly: true,
+      httpOnly: false,
       secure: false,
       sameSite: "lax",
     });
@@ -53,7 +53,7 @@ router.post("/login", async (req, res) => {
 
     res.cookie("sessionToken", result.token, {
       maxAge: 3600000,
-      httpOnly: true,
+      httpOnly: false,
       secure: false,
       sameSite: "lax",
     });
