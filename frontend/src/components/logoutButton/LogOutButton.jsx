@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import Cookies from "js-cookie";
-import { useAuth } from "../contexts/authContext";
+import { useAuth } from "../../contexts/authContext";
+import "./LogOutButton.css";
 
 function LogOutButton() {
   let navigate = useNavigate();

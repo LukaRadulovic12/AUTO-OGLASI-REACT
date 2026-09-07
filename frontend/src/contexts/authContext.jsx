@@ -8,12 +8,15 @@ export const AuthProvider = ({ children }) => {
     setUser(user);
     localStorage.setItem("user", JSON.stringify(user));
   };
+  const getUser = () => {
+    return JSON.parse(localStorage.getItem("user"))
+  }
   const logout = () => {
     setUser(null);
     localStorage.removeItem("user");
   };
   const value = {
-    user,
+    getUser,
     login,
     logout,
   };

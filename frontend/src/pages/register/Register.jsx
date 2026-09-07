@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./Register.css";
-import RegisterImage from "../../assets/images/2023-porsche-911-gt3-rs-1080.jpg";
 import { useNavigate } from "react-router-dom";
+import HeroSection from "../../components/heroSection/HeroSection";
 
 function Register() {
   const [error, setError] = useState(null);
@@ -59,8 +59,8 @@ function Register() {
   return (
     <>
       <div id="register-page">
-        <div id="register-image-container">
-          <img src={RegisterImage} alt="" />
+        <div id="hero-section-container">
+          <HeroSection />
         </div>
         <form action="" id="register-form" onSubmit={handleSubmit}>
           <h2>REGISTER</h2>

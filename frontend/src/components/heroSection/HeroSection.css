@@ -1,0 +1,39 @@
+* {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#hero-section-homepage {
+  width: 100%;
+  height: 100vh;
+}
+#hero-image-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+#hero-image-container img {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: 1;
+}
+#hero-overlay-container {
+  background: linear-gradient(
+    0deg,
+    transparent 0%,
+    #ff312e 3%,
+    #ff312e 15%,
+    transparent 80%
+  );
+  z-index: -2; /* Smanjeno na razumnu vrijednost */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Omogućava klikove kroz prekrivač ako je potrebno */
+}

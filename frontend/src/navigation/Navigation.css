@@ -1,7 +1,25 @@
-nav {
-    display: flex;
-    justify-content: space-between;
+* {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-nav > a {
-    text-decoration: none;
+#main-navigation {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 3vh 0;
+  justify-content: space-between;
+  position: absolute;
+  z-index: 1000;
+  width: 100%;
+  height: 10vh;
+  font-family: "Archivo Black", sans-serif;
+}
+#main-navigation a {
+  text-decoration: none;
+  -webkit-text-stroke: 1px lightgray;
+}
+#main-navigation h1 {
+  font-size: 4rem;
 }

@@ -1,12 +1,11 @@
 import { useState } from "react";
 import "./Login.css";
-import LoginImage from "../../assets/images/2023-porsche-911-gt3-rs-1080.jpg";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/authContext";
-
+import HeroSection from "../../components/heroSection/HeroSection.jsx"
 
 function Login() {
-  const {login} = useAuth()
+  const { login } = useAuth();
   const [error, setError] = useState(null);
   const navigate = useNavigate();
   async function handleSubmit(event) {
@@ -28,14 +27,14 @@ function Login() {
     if (result.status === 401) {
       setError(data.error);
     }
-    login(data)
+    login(data);
     navigate("/homepage");
   }
   return (
     <>
       <div id="login-page">
-        <div id="login-image-container">
-          <img src={LoginImage} alt="" />
+        <div id="hero-section-container">
+          <HeroSection />
         </div>
         <form action="" id="login-form" onSubmit={handleSubmit}>
           <h2>LOGIN</h2>
