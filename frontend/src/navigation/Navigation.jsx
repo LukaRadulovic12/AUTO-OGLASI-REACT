@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import "./Navigation.css";
 import { useAuth } from "../contexts/authContext";
 import LogOutButton from "../components/logoutButton/LogOutButton";
+import NavigateAddOfferButton from "../components/navigateAddOfferButton/NavigateAddOfferButton";
 
 function Navigation() {
   const { getUser } = useAuth();
@@ -10,8 +11,9 @@ function Navigation() {
       {getUser() ? (
         <>
           <Link to="/">
-            <h1>DOBRODOSLI NA AUTO OGLASE REACT</h1>
+            <h1>AUTO OGLASI REACT</h1>
           </Link>
+          <NavigateAddOfferButton />
           <LogOutButton />
         </>
       ) : (

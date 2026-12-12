@@ -1,0 +1,22 @@
+.field-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.field-container input {
+  width: 60%;
+  height: 5vh;
+}
+.field-container select {
+  width: 60%;
+  height: 5vh;
+  font-size: 3rem;
+  text-align: center;
+}
+.field-container label {
+    font-size: 3rem;
+    padding: 2rem;
+}

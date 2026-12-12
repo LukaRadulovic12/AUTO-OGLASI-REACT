@@ -1,0 +1,43 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+}
+
+#admin-card-content-container {
+  width: 100%;
+  height: 290vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid white;
+  margin-top: 10vh;
+  overflow: hidden;
+}
+#number-of-users-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+#users-fetch-container {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.account-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.account-container button {
+  border-radius: 5vh;
+}
+.account-container h2 {
+  font-size: 4rem;
+}

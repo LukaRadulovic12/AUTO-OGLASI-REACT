@@ -47,21 +47,28 @@ router.post("/register", async (req, res) => {
 });
 
 router.post("/login", async (req, res) => {
+  console.log("Podaci sa frontenda:", req.body); // Sada će ispisati { username: "...", password: "..." }
+
+  // ✅ ISPRAVLJENO: Uzimamo čiste nazive polja koje šalje očišćeni Login.jsx
   const { username, password } = req.body;
+
   try {
+    // ✅ ISPRAVLJENO: Prosljeđujemo ispravne varijable u kontroler
     const result = await AuthController.login(username, password);
 
     res.cookie("sessionToken", result.token, {
-      maxAge: 3600000,
+      maxAge: 36000000,
       httpOnly: false,
       secure: false,
       sameSite: "lax",
     });
 
+    // Brišemo token iz objekta prije slanja klijentu radi sigurnosti
     delete result.token;
 
     res.json(result);
   } catch (error) {
+    console.error("Greška pri prijavi:", error.message);
     res.status(401).json({ error: "INVALID CREDENTIALS" });
   }
 });
@@ -71,6 +78,31 @@ router.get("/is-username-free", async (req, res) => {
   const isUsernameFree = await AuthController.isUsernameFree(username);
 
   res.json(isUsernameFree);
+});
+
+router.post("/admin-login", async (req, res) => {
+  const { username, password } = req.body;
+  try {
+    const result = await AuthController.adminLogin(username, password);
+    res.cookie("sessionToken", result.token, {
+      maxAge: 3600000,
+      httpOnly: false,
+      secure: false,
+      sameSite: "lax",
+    });
+
+    delete result.token;
+    res.json(result);
+    console.log(result);
+  } catch (error) {
+    res.status(401).json({ error: "INVALID CREDENTIALS" });
+  }
+});
+
+router.post("/logout", async (req, res) => {
+  const sessionToken = req.headers["authorization"];
+  await AuthController.logout(sessionToken);
+  res.json({ message: "LOGGED OUT" });
 });
 
 export default router;

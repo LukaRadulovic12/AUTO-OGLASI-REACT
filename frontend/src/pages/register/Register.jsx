@@ -2,6 +2,8 @@ import { useState } from "react";
 import "./Register.css";
 import { useNavigate } from "react-router-dom";
 import HeroSection from "../../components/heroSection/HeroSection";
+import { GETHelperFunction } from "../../util/helperFunctions/GETHelperFunction.js";
+import POSTHelperFunction from "../../util/helperFunctions/POSTHelperFunction.js";
 
 function Register() {
   const [error, setError] = useState(null);
@@ -15,16 +17,14 @@ function Register() {
     const email = formData.get("email");
     const password = formData.get("password");
 
-    const result = await fetch("http://localhost:3000/api/auth/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, email, password }),
-      credentials: "include",
-    });
-    const data = await result.json();
+    const data = await POSTHelperFunction(
+      "http://localhost:3000/api/auth/register",
+      { username, email, password },
+    );
     console.log(data);
-    if (result.status >= 400 && result.status < 500) {
-      setError(data.error);
+    if (!data || data.error) {
+      setError(data?.error || "UNEXPECTED ERROR");
+      return;
     }
 
     navigate("/homepage");
@@ -43,10 +43,10 @@ function Register() {
 
     const newTimeoutId = setTimeout(async () => {
       try {
-        const response = await fetch(
-          `http://localhost:3000/api/auth/is-username-free?username=${value}`,
+        const data = await GETHelperFunction(
+          "http://localhost:3000/api/auth/is-username-free",
+          { username: value },
         );
-        const data = await response.json();
 
         setIsUsernameFree(data);
       } catch (error) {

@@ -7,6 +7,11 @@ async function hashPassword(password) {
 }
 
 async function verifyPassword(password, hashedPassword) {
+    if (!password || !hashedPassword) return false;
+    // stari nalozi u bazi imaju lozinku kao obican tekst (pre uvodjenja bcrypt-a)
+    if (!/^\$2[aby]\$/.test(hashedPassword)) {
+        return password === hashedPassword;
+    }
     const isMatch = await bcrypt.compare(password, hashedPassword);
     return isMatch;
 }

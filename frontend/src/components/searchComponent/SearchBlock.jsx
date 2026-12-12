@@ -1,17 +1,18 @@
 import { useEffect, useState } from "react";
-import SearchField from "../searchField/SearchField";
+import Field from "../searchField/SearchField";
+import { GETHelperFunction } from "../../util/helperFunctions/GETHelperFunction.js";
 
 function SearchBlock() {
   const [fields, setFields] = useState([]);
   useEffect(() => {
-    fetch("http://127.0.0.1:3000/api/offers/search-filters")
-      .then((res) => res.json())
-      .then((data) => setFields(data));
+    GETHelperFunction("http://localhost:3000/api/offers/fields").then((data) =>
+      setFields(data || []),
+    );
   }, []);
   return (
     <form action="" id="search-form">
       {fields.map((field) => (
-        <SearchField field={field} />
+        <Field key={field.COLUMN_NAME} field={field} />
       ))}
     </form>
   );

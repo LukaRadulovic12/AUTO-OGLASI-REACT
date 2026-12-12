@@ -30,14 +30,14 @@ class AuthController {
 
     if (!user) {
       console.log("BAD USERNAME OR PASSWORD");
-      return new Error("BAD USERNAME OR PASSWORD");
+      throw new Error("BAD USERNAME OR PASSWORD");
     }
 
     const validPassword = await verifyPassword(password, user.password);
 
     if (!validPassword) {
       console.log("BAD USERNAME OR PASSWORD");
-      return new Error("BAD USERNAME OR PASSWORD");
+      throw new Error("BAD USERNAME OR PASSWORD");
     }
 
     const token = crypto.randomBytes(32).toString("hex");
@@ -55,12 +55,50 @@ class AuthController {
       token,
     };
   }
+  static async adminLogin(username, password) {
+    try {
+      const user = await UserQueries.getAdmin(username);
+
+      if (!user) {
+        console.log("BAD USERNAME OR PASSWORD");
+        throw new Error("BAD USERNAME OR PASSWORD");
+      }
+
+      const validPassword = await verifyPassword(password, user.password);
+      if (!validPassword) {
+        console.log("BAD USERNAME OR PASSWORD");
+        throw new Error("BAD USERNAME OR PASSWORD");
+      }
+
+      const token = crypto.randomBytes(32).toString("hex");
+
+      const session = await SessionQueries.createSession(
+        user.id,
+        token,
+        username,
+      );
+
+      return {
+        id: user.id,
+        username: user.username,
+        role: user.role,
+        token,
+      };
+    } catch (error) {
+      console.error("Tačna greška u hvatanju:", error.message);
+      throw error;
+    }
+  }
   static async isUsernameFree(username) {
     const result = await UserQueries.isUsernameFree(username);
     if (result.length === 0) {
       return true;
     }
     return false;
+  }
+  static async logout(sessionToken) {
+    const token = await SessionQueries.deleteToken(sessionToken);
+    return token;
   }
 }
 

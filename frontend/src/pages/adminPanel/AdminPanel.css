@@ -1,0 +1,38 @@
+#admin-panel-page-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+}
+#admin-panel-navigation-left-container {
+  width: 10%;
+  height: 100vh;
+}
+#admin-panel-content-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+}
+#admin-card-container {
+    width: 50%;
+    height: 90vh;
+}
+#navigation-left-container {
+  width: 10vw;
+  height: 100%;
+}
+#admin-chart-users-container {
+    width: 100%;
+    height: 90vh;
+    margin-top: 10vh;
+}
+#admin-chart-offers-container {
+    width: 100%;
+    height: 90vh;
+}
+#charts-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}

@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import PromoCard from "../promoCard/PromoCard";
 import "./Carousel.css";
+import { GETHelperFunction } from "../../util/helperFunctions/GETHelperFunction.js";
 
 function Carousel() {
   const [offers, setOffers] = useState([]);
   const carouselRef = useRef(null);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:3000/api/offers")
-      .then((response) => response.json())
-      .then((data) => setOffers(data))
+    GETHelperFunction("http://localhost:3000/api/offers")
+      .then((data) => setOffers(data || []))
       .catch((err) => console.error("Greška:", err));
   }, []);
 
